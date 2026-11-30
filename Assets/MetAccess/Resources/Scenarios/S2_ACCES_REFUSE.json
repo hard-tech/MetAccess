@@ -1,0 +1,153 @@
+{
+  "id": "S2_ACCES_REFUSE",
+  "order": 2,
+  "title": "S2 – Passage refusé",
+  "summary": "Diagnostiquer un badge refusé sans contourner le contrôle d'accès.",
+  "role": "Agent de sécurité",
+  "scored": true,
+  "startPoint": "hall",
+  "badge": {
+    "holder": "M. Martin (visiteur)",
+    "number": "208311",
+    "authorized": false,
+    "denyReason": "Badge hors plage horaire"
+  },
+  "briefing": "Un collaborateur vous confie son badge : « il ne marche plus ».\n\nTestez le badge, observez la réaction du lecteur, puis rendez-vous au PC Sécurité pour identifier le motif du refus dans le journal.\n\nVous ne devez pas contourner le contrôle d'accès : orientez la demande vers la bonne personne et tracez l'intervention.",
+  "timeLimitSeconds": 480,
+  "targetSeconds": 200,
+  "objectives": [
+    {
+      "id": "test",
+      "label": "Tester le badge sur le lecteur",
+      "hint": "Observez la couleur de la LED.",
+      "eventType": "ACCESS_DENIED",
+      "eventDetail": "player",
+      "condition": "",
+      "order": 1,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "pc",
+      "label": "Rejoindre le PC Sécurité",
+      "hint": "",
+      "eventType": "ZONE_ENTERED",
+      "eventDetail": "supervision",
+      "condition": "AFTER:test",
+      "order": 2,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "journal",
+      "label": "Lire le motif du refus dans le journal",
+      "hint": "Pointez la ligne « Passage interdit » et appuyez sur la gâchette.",
+      "eventType": "JOURNAL_CONSULTED",
+      "eventDetail": "Passage interdit",
+      "condition": "",
+      "order": 3,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "call",
+      "label": "Orienter vers la gestion des badges",
+      "hint": "Téléphone sur le bureau : appelez l'accueil / gestion des badges.",
+      "eventType": "CALL_MADE",
+      "eventDetail": "accueil",
+      "condition": "AFTER:journal",
+      "order": 4,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "report",
+      "label": "Consigner l'intervention dans la main courante",
+      "hint": "",
+      "eventType": "REPORT_SUBMITTED",
+      "eventDetail": "",
+      "condition": "AFTER:journal",
+      "order": 5,
+      "points": 10,
+      "required": true
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "bbg",
+      "label": "Déclencheur manuel d'issue de secours actionné sans urgence",
+      "eventType": "EMERGENCY_RELEASE_PRESSED",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Le boîtier vert est réservé aux situations d'urgence : il déverrouille la porte et génère une alarme."
+    },
+    {
+      "id": "inhibit",
+      "label": "Surveillance de la porte inhibée",
+      "eventType": "ALARM_INHIBITED",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Inhiber la porte masque le problème au lieu de le traiter : la cause doit être levée sur place."
+    },
+    {
+      "id": "libre",
+      "label": "Porte passée en mode Libre",
+      "eventType": "MODE_CHANGED",
+      "eventDetail": "Libre",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Le mode Libre supprime le contrôle d'accès de la porte : ce n'est pas une réponse à une alarme."
+    },
+    {
+      "id": "unlock",
+      "label": "Porte déverrouillée à distance pour un badge refusé",
+      "eventType": "REMOTE_UNLOCK",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Déverrouiller à distance contourne le contrôle d'accès : les droits doivent être corrigés par le gestionnaire."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Que signifie la LED rouge du lecteur allumée environ 3 secondes ?",
+      "choices": [
+        "Alarme porte ouverte trop longtemps",
+        "Passage interdit",
+        "Lecteur en panne",
+        "Porte en mode Libre"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sur passage interdit, la LED rouge s'allume quelques secondes (3 s dans la configuration type).",
+      "points": 20
+    },
+    {
+      "question": "La porte est en mode Libre. Que fait le lecteur quand on présente un badge ?",
+      "choices": [
+        "Il accepte tous les badges",
+        "Il refuse tous les badges",
+        "Il est inactif",
+        "Il déclenche une alarme"
+      ],
+      "correctIndex": 2,
+      "explanation": "En mode Libre ou Bloqué, le lecteur est désactivé : la porte n'est plus pilotée par les badges.",
+      "points": 20
+    },
+    {
+      "question": "Où trouver le motif d'un refus d'accès ?",
+      "choices": [
+        "Sur le lecteur",
+        "Dans le journal des événements de la supervision",
+        "Dans le coffret UTL",
+        "Sur le contact d'ouverture"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le journal horodate chaque passage autorisé ou interdit avec son motif.",
+      "points": 20
+    }
+  ],
+  "debriefNotes": "Un refus d'accès se diagnostique dans le journal (motif) et se corrige dans la gestion des droits, jamais en ouvrant la porte à distance.",
+  "potlSeconds": 0
+}

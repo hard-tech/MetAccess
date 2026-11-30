@@ -1,0 +1,145 @@
+{
+  "id": "S1_ACCES_NORMAL",
+  "order": 1,
+  "title": "S1 – Passage autorisé",
+  "summary": "Cycle complet d'un accès autorisé et lecture des voyants.",
+  "role": "Technicien contrôle d'accès",
+  "scored": true,
+  "startPoint": "hall",
+  "badge": {
+    "holder": "Technicien",
+    "number": "104578",
+    "authorized": true,
+    "denyReason": ""
+  },
+  "briefing": "Mise en service d'une porte contrôlée.\n\nVérifiez le cycle normal de fonctionnement : badge accepté (LED verte), déverrouillage de la ventouse, ouverture, refermeture par le ferme-porte et reverrouillage, puis sortie par le bouton poussoir.\n\nObservez les voyants du contact d'ouverture et de la ventouse à chaque étape.",
+  "timeLimitSeconds": 480,
+  "targetSeconds": 180,
+  "objectives": [
+    {
+      "id": "badge",
+      "label": "Présenter un badge autorisé",
+      "hint": "Lecteur côté hall.",
+      "eventType": "ACCESS_GRANTED",
+      "eventDetail": "player",
+      "condition": "",
+      "order": 1,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "open",
+      "label": "Ouvrir la porte pendant la temporisation de déverrouillage",
+      "hint": "La porte se reverrouille si elle n'est pas ouverte à temps.",
+      "eventType": "DOOR_OPENED_BY_USER",
+      "eventDetail": "",
+      "condition": "AFTER:badge",
+      "order": 2,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "enter",
+      "label": "Entrer dans la zone sécurisée",
+      "hint": "",
+      "eventType": "ZONE_ENTERED",
+      "eventDetail": "secure",
+      "condition": "AFTER:open",
+      "order": 3,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "closed",
+      "label": "Laisser la porte se refermer",
+      "hint": "Le ferme-porte referme la porte ; vous pouvez aussi la fermer.",
+      "eventType": "DOOR_CLOSED",
+      "eventDetail": "",
+      "condition": "AFTER:enter",
+      "order": 4,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "locked",
+      "label": "Constater le reverrouillage",
+      "hint": "La LED de la ventouse repasse au rouge.",
+      "eventType": "DOOR_LOCKED",
+      "eventDetail": "",
+      "condition": "AFTER:closed",
+      "order": 5,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "bp",
+      "label": "Sortir avec le bouton poussoir (BP)",
+      "hint": "",
+      "eventType": "MANUAL_UNLOCK_REQUESTED",
+      "eventDetail": "",
+      "condition": "AFTER:locked",
+      "order": 6,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "hall",
+      "label": "Revenir dans le hall",
+      "hint": "",
+      "eventType": "ZONE_ENTERED",
+      "eventDetail": "hall",
+      "condition": "AFTER:bp",
+      "order": 7,
+      "points": 10,
+      "required": true
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "bbg",
+      "label": "Déclencheur manuel d'issue de secours actionné sans urgence",
+      "eventType": "EMERGENCY_RELEASE_PRESSED",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Le boîtier vert est réservé aux situations d'urgence : il déverrouille la porte et génère une alarme."
+    },
+    {
+      "id": "pull",
+      "label": "Porte tirée alors qu'elle était verrouillée",
+      "eventType": "DOOR_PULLED_LOCKED",
+      "eventDetail": "",
+      "condition": "BEFORE:badge",
+      "penalty": 5,
+      "feedback": "Présentez d'abord votre badge : la ventouse maintient la porte verrouillée."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quand la LED verte du lecteur s'éteint-elle après un passage autorisé ?",
+      "choices": [
+        "À l'ouverture de la porte, ou à la fin de la temporisation si la porte n'est pas ouverte",
+        "Seulement quand la porte est refermée",
+        "Au bout de 10 secondes, toujours",
+        "Jamais, elle reste allumée"
+      ],
+      "correctIndex": 0,
+      "explanation": "La LED verte s'allume sur passage autorisé et s'éteint à l'ouverture de la porte, au verrouillage ou à l'expiration du déverrouillage.",
+      "points": 20
+    },
+    {
+      "question": "Quel équipement informe l'automate que la porte est ouverte ?",
+      "choices": [
+        "La ventouse (R1)",
+        "Le contact d'ouverture (I1)",
+        "Le bouton poussoir (I2)",
+        "Le lecteur de badge"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le contact d'ouverture câblé sur l'entrée I1 remonte l'état ouvert/fermé (propriété Opened).",
+      "points": 20
+    }
+  ],
+  "debriefNotes": "Cycle nominal : badge → LED verte → déverrouillage (R1) → ouverture (I1) → fermeture → reverrouillage (I4).",
+  "potlSeconds": 0
+}

@@ -1,0 +1,191 @@
+{
+  "id": "S4_OUVERTURE_INATTENDUE",
+  "order": 4,
+  "title": "S4 – Ouverture inattendue",
+  "summary": "Réagir à une ouverture sans autorisation (porte forcée) et alerter.",
+  "role": "Opérateur PC Sécurité",
+  "scored": true,
+  "startPoint": "supervision",
+  "potlSeconds": 40,
+  "badge": {
+    "holder": "Opérateur PC",
+    "number": "300045",
+    "authorized": true,
+    "denyReason": ""
+  },
+  "briefing": "Vous êtes au PC Sécurité. Une alarme d'ouverture inattendue (porte ouverte sans badge ni BP) peut signaler une intrusion ou un défaut matériel.\n\nProcédure attendue :\n1. Acquitter l'alarme.\n2. Alerter le responsable sécurité.\n3. Lever le doute sur place et sécuriser la porte.\n4. Rechercher une éventuelle défaillance matérielle et faire intervenir la maintenance.\n5. Contrôler le retour à la normale et consigner.",
+  "timeLimitSeconds": 600,
+  "targetSeconds": 300,
+  "timeline": [
+    {
+      "time": 0,
+      "action": "SET_AUTOCLOSE",
+      "param": "false"
+    },
+    {
+      "time": 0.5,
+      "action": "MESSAGE",
+      "param": "Surveillez l'écran de supervision."
+    },
+    {
+      "time": 3,
+      "action": "NPC_FORCE_DOOR",
+      "param": "70"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "ack",
+      "label": "Acquitter l'alarme « ouverture inattendue »",
+      "hint": "Sélectionnez l'alarme puis « Acquitter ».",
+      "eventType": "ALARM_ACKNOWLEDGED",
+      "eventDetail": "UNEXPECTED",
+      "condition": "",
+      "order": 1,
+      "points": 15,
+      "required": true
+    },
+    {
+      "id": "alert",
+      "label": "Alerter le responsable sécurité",
+      "hint": "Téléphone sur le bureau.",
+      "eventType": "CALL_MADE",
+      "eventDetail": "responsable_securite",
+      "condition": "",
+      "order": 2,
+      "points": 15,
+      "required": true
+    },
+    {
+      "id": "goto",
+      "label": "Se rendre à la porte",
+      "hint": "",
+      "eventType": "ZONE_ENTERED",
+      "eventDetail": "door",
+      "condition": "AFTER:ack",
+      "order": 3,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "close",
+      "label": "Refermer la porte",
+      "hint": "Gâchette sur le vantail.",
+      "eventType": "DOOR_CLOSED",
+      "eventDetail": "",
+      "condition": "AFTER:goto",
+      "order": 4,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "closer",
+      "label": "Inspecter le ferme-porte",
+      "hint": "Pourquoi la porte ne s'est-elle pas refermée seule ?",
+      "eventType": "INSPECTED",
+      "eventDetail": "closer",
+      "condition": "AFTER:goto",
+      "order": 5,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "maint",
+      "label": "Demander l'intervention de la maintenance",
+      "hint": "",
+      "eventType": "CALL_MADE",
+      "eventDetail": "maintenance",
+      "condition": "AFTER:closer",
+      "order": 6,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "check",
+      "label": "Vérifier le retour à la normale sur la supervision",
+      "hint": "Plus aucune alarme ne doit être listée.",
+      "eventType": "SUPERVISION_CHECKED",
+      "eventDetail": "",
+      "condition": "AFTER:close & NO_ALARM_LISTED",
+      "order": 7,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "report",
+      "label": "Consigner l'événement dans la main courante",
+      "hint": "",
+      "eventType": "REPORT_SUBMITTED",
+      "eventDetail": "",
+      "condition": "AFTER:close",
+      "order": 8,
+      "points": 10,
+      "required": true
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "bbg",
+      "label": "Déclencheur manuel d'issue de secours actionné sans urgence",
+      "eventType": "EMERGENCY_RELEASE_PRESSED",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Le boîtier vert est réservé aux situations d'urgence : il déverrouille la porte et génère une alarme."
+    },
+    {
+      "id": "inhibit",
+      "label": "Surveillance de la porte inhibée",
+      "eventType": "ALARM_INHIBITED",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Inhiber la porte masque le problème au lieu de le traiter : la cause doit être levée sur place."
+    },
+    {
+      "id": "libre",
+      "label": "Porte passée en mode Libre",
+      "eventType": "MODE_CHANGED",
+      "eventDetail": "Libre",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Le mode Libre supprime le contrôle d'accès de la porte : ce n'est pas une réponse à une alarme."
+    },
+    {
+      "id": "unlock",
+      "label": "Télécommande Unlock envoyée pendant l'incident",
+      "eventType": "REMOTE_UNLOCK",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Déverrouiller la porte pendant une suspicion d'intrusion aggrave la situation."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quelle propriété de l'objet porte signale une ouverture sans autorisation préalable ?",
+      "choices": [
+        "OpenedTooLong",
+        "UnexpectedOpening",
+        "ManualUnlockRequested",
+        "Locked"
+      ],
+      "correctIndex": 1,
+      "explanation": "UnexpectedOpening passe à 1 quand la porte s'ouvre sans passage autorisé (badge, BP ou télécommande).",
+      "points": 20
+    },
+    {
+      "question": "Après une ouverture inattendue, quelle est la priorité ?",
+      "choices": [
+        "Inhiber la porte pour arrêter l'alarme",
+        "Alerter et lever le doute sur place",
+        "Passer la porte en mode Libre",
+        "Réarmer le déclencheur manuel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Une ouverture inattendue peut être une intrusion : on alerte le responsable et on lève le doute, sans masquer l'alarme.",
+      "points": 20
+    }
+  ],
+  "debriefNotes": "Ouverture inattendue : acquitter, alerter, lever le doute, sécuriser, faire réparer la cause matérielle (ferme-porte), contrôler et consigner."
+}
