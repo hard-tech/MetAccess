@@ -1,0 +1,185 @@
+{
+  "id": "S3_POTL",
+  "order": 3,
+  "title": "S3 – Porte ouverte trop longtemps",
+  "summary": "Traiter une alarme POTL : acquitter, lever le doute, supprimer la cause.",
+  "role": "Opérateur PC Sécurité",
+  "scored": true,
+  "startPoint": "supervision",
+  "potlSeconds": 12,
+  "badge": {
+    "holder": "Opérateur PC",
+    "number": "300045",
+    "authorized": true,
+    "denyReason": ""
+  },
+  "briefing": "Vous prenez votre poste au PC Sécurité.\n\nSurveillez l'écran de supervision. En cas d'alarme, appliquez la procédure :\n1. Acquitter l'alarme au poste.\n2. Se rendre sur place pour lever le doute.\n3. Identifier et supprimer la cause.\n4. Vérifier le retour à la normale sur la supervision.\n5. Consigner l'événement dans la main courante.",
+  "timeLimitSeconds": 600,
+  "targetSeconds": 240,
+  "timeline": [
+    {
+      "time": 0.5,
+      "action": "MESSAGE",
+      "param": "Surveillez l'écran de supervision."
+    },
+    {
+      "time": 4,
+      "action": "NPC_PASS_AND_BLOCK",
+      "param": "Livreur"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "ack",
+      "label": "Acquitter l'alarme « porte ouverte trop longtemps »",
+      "hint": "Sélectionnez l'alarme rouge puis « Acquitter ».",
+      "eventType": "ALARM_ACKNOWLEDGED",
+      "eventDetail": "POTL",
+      "condition": "",
+      "order": 1,
+      "points": 15,
+      "required": true
+    },
+    {
+      "id": "goto",
+      "label": "Se rendre à la porte pour lever le doute",
+      "hint": "Sortez du PC Sécurité et rejoignez la porte.",
+      "eventType": "ZONE_ENTERED",
+      "eventDetail": "door",
+      "condition": "AFTER:ack",
+      "order": 2,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "remove",
+      "label": "Supprimer la cause de l'alarme",
+      "hint": "Qu'est-ce qui empêche la porte de se refermer ?",
+      "eventType": "OBSTACLE_REMOVED",
+      "eventDetail": "",
+      "condition": "",
+      "order": 3,
+      "points": 15,
+      "required": true
+    },
+    {
+      "id": "closed",
+      "label": "Constater la fermeture de la porte",
+      "hint": "Le ferme-porte doit refermer la porte une fois l'obstacle retiré.",
+      "eventType": "DOOR_CLOSED",
+      "eventDetail": "",
+      "condition": "AFTER:remove",
+      "order": 4,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "check",
+      "label": "Vérifier le retour à la normale sur la supervision",
+      "hint": "Retournez au PC : plus aucune alarme ne doit être listée.",
+      "eventType": "SUPERVISION_CHECKED",
+      "eventDetail": "",
+      "condition": "AFTER:closed & NO_ALARM_LISTED",
+      "order": 5,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "report",
+      "label": "Consigner l'événement dans la main courante",
+      "hint": "",
+      "eventType": "REPORT_SUBMITTED",
+      "eventDetail": "",
+      "condition": "AFTER:closed",
+      "order": 6,
+      "points": 10,
+      "required": true
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "bbg",
+      "label": "Déclencheur manuel d'issue de secours actionné sans urgence",
+      "eventType": "EMERGENCY_RELEASE_PRESSED",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Le boîtier vert est réservé aux situations d'urgence : il déverrouille la porte et génère une alarme."
+    },
+    {
+      "id": "inhibit",
+      "label": "Surveillance de la porte inhibée",
+      "eventType": "ALARM_INHIBITED",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Inhiber la porte masque le problème au lieu de le traiter : la cause doit être levée sur place."
+    },
+    {
+      "id": "libre",
+      "label": "Porte passée en mode Libre",
+      "eventType": "MODE_CHANGED",
+      "eventDetail": "Libre",
+      "condition": "",
+      "penalty": 10,
+      "feedback": "Le mode Libre supprime le contrôle d'accès de la porte : ce n'est pas une réponse à une alarme."
+    },
+    {
+      "id": "force_close",
+      "label": "Tentative de fermer la porte sans retirer l'obstacle",
+      "eventType": "DOOR_CLOSED_BY_USER",
+      "eventDetail": "BLOCKED",
+      "condition": "",
+      "penalty": 5,
+      "feedback": "La porte ne peut pas se fermer : cherchez ce qui la bloque."
+    },
+    {
+      "id": "unlock",
+      "label": "Télécommande Unlock envoyée sans raison",
+      "eventType": "REMOTE_UNLOCK",
+      "eventDetail": "",
+      "condition": "",
+      "penalty": 5,
+      "feedback": "Déverrouiller la porte n'a aucun intérêt pour traiter une porte restée ouverte."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Une alarme acquittée mais dont la cause est toujours présente s'affiche…",
+      "choices": [
+        "En rouge, texte blanc",
+        "En blanc, texte rouge",
+        "En orange",
+        "Elle disparaît"
+      ],
+      "correctIndex": 1,
+      "explanation": "Code couleur du poste : rouge = en attente d'acquittement ; blanc/texte rouge = acquittée mais toujours en cours ; orange = terminée, reste à acquitter.",
+      "points": 20
+    },
+    {
+      "question": "Quand une alarme disparaît-elle de la liste ?",
+      "choices": [
+        "Dès qu'elle est acquittée",
+        "Dès que sa cause disparaît",
+        "Quand elle est à la fois terminée et acquittée",
+        "Au bout de 5 minutes"
+      ],
+      "correctIndex": 2,
+      "explanation": "Une alarme reste listée tant qu'elle n'est pas à la fois terminée (cause disparue) et acquittée.",
+      "points": 20
+    },
+    {
+      "question": "Quel signal sonore accompagne une alarme POTL sur la porte ?",
+      "choices": [
+        "Le buzzer du lecteur",
+        "Aucun",
+        "La sirène générale",
+        "Le téléphone du PC"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dans le câblage type, le buzzer du lecteur est activé pendant l'alarme porte ouverte trop longtemps.",
+      "points": 20
+    }
+  ],
+  "debriefNotes": "Procédure POTL : acquitter → lever le doute sur place → supprimer la cause → contrôler le retour à la normale → consigner."
+}

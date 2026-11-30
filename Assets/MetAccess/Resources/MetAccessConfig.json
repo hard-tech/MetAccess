@@ -1,0 +1,31 @@
+{
+  "siteName": "Site de formation Process-i",
+  "doorName": "Porte Hall / Zone sécurisée",
+  "readerName": "Lecteur Hall",
+  "unlockSeconds": 5,
+  "potlSeconds": 15,
+  "autoCloseDelaySeconds": 3,
+  "deniedLedSeconds": 3,
+  "dominantHand": "right",
+  "smoothLocomotion": true,
+  "moveSpeed": 1.4,
+  "snapTurnDegrees": 45,
+  "showHintsByDefault": true,
+  "groupLabel": "VR",
+  "equipment": [
+    { "id": "door", "title": "Porte contrôlée", "description": "Porte équipée d'un lecteur côté hall, d'une ventouse, d'un contact d'ouverture, d'un BP de sortie et d'un déclencheur manuel. Gâchette : ouvrir / fermer." },
+    { "id": "reader", "title": "Lecteur de badge (côté hall)", "description": "LED verte : passage autorisé (s'éteint à l'ouverture ou à la fin de la temporisation). LED rouge 3 s : passage interdit. Buzzer : alarme porte ouverte trop longtemps. Approchez le badge ou gâchette pour le présenter." },
+    { "id": "contact", "title": "Contact d'ouverture (entrée I1)", "description": "Remonte l'état ouvert / fermé de la porte à l'automate (propriété Opened). Démarre la temporisation « porte ouverte trop longtemps » (OpenedTooLong)." },
+    { "id": "lock", "title": "Ventouse électromagnétique (relais R1 / entrée I4)", "description": "Verrouille la porte. Le relais R1 coupe l'alimentation pour déverrouiller ; l'entrée I4 remonte l'état de verrouillage (propriété Locked)." },
+    { "id": "exit_button", "title": "Bouton poussoir de sortie (entrée I2)", "description": "Commande d'ouverture depuis la zone sécurisée (propriété ManualUnlockRequested). Gâchette : appuyer." },
+    { "id": "bbg", "title": "Déclencheur manuel d'issue de secours (entrée I3)", "description": "Boîtier vert à n'utiliser qu'en cas d'urgence : coupe l'alimentation de la ventouse et remonte une alarme (EmergencyDoorReleasedPressed). Gâchette : actionner / réarmer." },
+    { "id": "closer", "title": "Ferme-porte", "description": "Referme automatiquement la porte après un passage. Un ferme-porte défaillant peut provoquer des alarmes « porte ouverte »." },
+    { "id": "utl", "title": "Coffret UTL (automate + module porte)", "description": "Câblage type : R1 relais d'ouverture · I1 contact d'état de porte · I2 commande d'ouverture (BP) · I3 issue de secours · I4 état de verrouillage." },
+    { "id": "obstacle", "title": "Carton", "description": "Un carton posé au sol." }
+  ],
+  "contacts": [
+    { "id": "responsable_securite", "label": "Responsable sécurité" },
+    { "id": "maintenance", "label": "Mainteneur contrôle d'accès" },
+    { "id": "accueil", "label": "Accueil / gestion des badges" }
+  ]
+}

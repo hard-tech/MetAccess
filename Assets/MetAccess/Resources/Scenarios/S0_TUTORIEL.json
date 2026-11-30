@@ -1,0 +1,120 @@
+{
+  "id": "S0_TUTORIEL",
+  "order": 0,
+  "title": "S0 – Prise en main",
+  "summary": "Se déplacer, présenter son badge, inspecter les équipements.",
+  "role": "Stagiaire",
+  "scored": false,
+  "startPoint": "hall",
+  "badge": {
+    "holder": "Stagiaire",
+    "number": "000123",
+    "authorized": true,
+    "denyReason": ""
+  },
+  "briefing": "Bienvenue dans MetAccess.\n\n• Déplacement : joystick gauche (marche) ou joystick droit vers l'avant (téléportation). Joystick droit gauche/droite : rotation.\n• Pointez un équipement avec le rayon : son nom, son rôle et son état s'affichent.\n• Gâchette : interagir (ouvrir la porte, appuyer, inspecter).\n• Le badge est dans votre main gauche : approchez-le du lecteur.\n• Bouton Menu (main gauche) ou B : rappeler le panneau.\n\nSuivez les étapes affichées sur le panneau de votre poignet.",
+  "timeLimitSeconds": 900,
+  "targetSeconds": 360,
+  "endWhenObjectivesDone": true,
+  "timeline": [
+    {
+      "time": 1,
+      "action": "MESSAGE",
+      "param": "Avancez jusqu'à la porte au fond du hall."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "goto_door",
+      "label": "Aller jusqu'à la porte contrôlée",
+      "hint": "Marchez ou téléportez-vous vers la porte au bout du hall.",
+      "eventType": "ZONE_ENTERED",
+      "eventDetail": "door",
+      "condition": "",
+      "order": 1,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "badge",
+      "label": "Présenter votre badge au lecteur",
+      "hint": "Approchez le badge (main gauche) du lecteur noir, ou pointez-le et appuyez sur la gâchette.",
+      "eventType": "ACCESS_GRANTED",
+      "eventDetail": "player",
+      "condition": "",
+      "order": 2,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "enter",
+      "label": "Entrer dans la zone sécurisée",
+      "hint": "Ouvrez la porte (gâchette sur le vantail) pendant que la LED est verte, puis franchissez-la.",
+      "eventType": "ZONE_ENTERED",
+      "eventDetail": "secure",
+      "condition": "",
+      "order": 3,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "contact",
+      "label": "Inspecter le contact d'ouverture",
+      "hint": "Petit boîtier blanc en haut de l'huisserie, côté zone sécurisée.",
+      "eventType": "INSPECTED",
+      "eventDetail": "contact",
+      "condition": "",
+      "order": 4,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "utl",
+      "label": "Inspecter le coffret UTL",
+      "hint": "Coffret gris sur le mur de la zone sécurisée.",
+      "eventType": "INSPECTED",
+      "eventDetail": "utl",
+      "condition": "",
+      "order": 5,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "bp",
+      "label": "Ressortir avec le bouton poussoir de sortie",
+      "hint": "Bouton bleu à côté de la porte, côté zone sécurisée.",
+      "eventType": "MANUAL_UNLOCK_REQUESTED",
+      "eventDetail": "",
+      "condition": "",
+      "order": 6,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "pc",
+      "label": "Rejoindre le PC Sécurité",
+      "hint": "Pièce accessible depuis le hall (ouverture dans le mur du fond).",
+      "eventType": "ZONE_ENTERED",
+      "eventDetail": "supervision",
+      "condition": "AFTER:bp",
+      "order": 7,
+      "points": 10,
+      "required": true
+    },
+    {
+      "id": "journal",
+      "label": "Consulter une ligne du journal de supervision",
+      "hint": "Pointez une ligne du journal sur l'écran et appuyez sur la gâchette.",
+      "eventType": "JOURNAL_CONSULTED",
+      "eventDetail": "",
+      "condition": "",
+      "order": 8,
+      "points": 10,
+      "required": true
+    }
+  ],
+  "mistakes": [],
+  "quiz": [],
+  "debriefNotes": "Vous savez maintenant vous déplacer, présenter un badge, inspecter un équipement et lire la supervision.",
+  "potlSeconds": 0
+}
